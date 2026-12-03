@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Backup strategy. When one provider fail, fallback to another.
 
 ## [Unreleased]
+### Changed
+- Updated compatible dependencies and raised the minimum Go patch version to 1.26.11.
+- The pull request and release workflows now run the same lint, race tests, and coverage checks as `make ci`.
+
 ### Fixed
 - Env var precedence is now decided by PRESENCE instead of by emptiness. A
   variable that is already set — even to the empty string — is preserved when

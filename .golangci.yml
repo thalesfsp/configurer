@@ -16,6 +16,8 @@ linters:
     - contextcheck
     - gochecknoglobals
     - exhaustruct
+    # v2.13 added the v5 successor as a separate linter in the all preset.
+    - exhaustruct_v5
     - paralleltest
     - godox
     - cyclop

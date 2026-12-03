@@ -20,6 +20,8 @@ Example:
 
 ### Programmatically
 
+Requires Go 1.26.11 or later.
+
 Install dependency:
 
 `go get -u github.com/thalesfsp/configurer`
@@ -39,6 +41,8 @@ See [`dotenv/example_test.go`](dotenv/example_test.go)
 Run `$ make doc` or check out [online](https://pkg.go.dev/github.com/thalesfsp/configurer).
 
 ## Development
+
+Install the tools pinned in `mise.toml` with `mise install`, then run `mise exec -- make ci`.
 
 Check out [CONTRIBUTION](CONTRIBUTION.md).
 

@@ -22,10 +22,11 @@ jobs:
           fetch-depth: 0
       - run: git fetch --force --tags
 
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.7'
-          cache: true
+      - name: Install pinned CI tools
+        uses: jdx/mise-action@v5.5.0
+
+      - name: Verify release candidate
+        run: make ci
 
       - name: install cosign
         uses: sigstore/cosign-installer@v3
