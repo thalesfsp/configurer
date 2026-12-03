@@ -361,7 +361,7 @@ func parseValue(t reflect.Type, str string) (interface{}, error) {
 
 //nolint:unparam
 func setValueFromTag(v reflect.Value, field reflect.StructField, tag string, content string, override bool) error {
-	if v.Kind() == reflect.Ptr {
+	if v.Kind() == reflect.Pointer {
 		if v.IsNil() {
 			if v.Type().Elem().Kind() == reflect.Struct {
 				return nil // Skip nil pointers to structs
@@ -382,7 +382,7 @@ func setValueFromTag(v reflect.Value, field reflect.StructField, tag string, con
 	}
 
 	// Should set the value if override is true or the value is zero.
-	if !override && (!v.IsZero() || (v.Kind() == reflect.Ptr && !v.IsNil())) {
+	if !override && (!v.IsZero() || (v.Kind() == reflect.Pointer && !v.IsNil())) {
 		return nil
 	}
 
@@ -429,7 +429,7 @@ func setValueFromTag(v reflect.Value, field reflect.StructField, tag string, con
 func process(tagName string, s any, cb Func) error {
 	v := reflect.ValueOf(s)
 
-	if v.Kind() != reflect.Ptr || v.Elem().Kind() != reflect.Struct {
+	if v.Kind() != reflect.Pointer || v.Elem().Kind() != reflect.Struct {
 		return customerror.NewInvalidError("`s`, it must be set, and be a pointer")
 	}
 
@@ -461,7 +461,7 @@ func process(tagName string, s any, cb Func) error {
 			}
 		}
 
-		if value.Kind() == reflect.Ptr && !value.IsNil() {
+		if value.Kind() == reflect.Pointer && !value.IsNil() {
 			elem := value.Elem()
 
 			if elem.Kind() == reflect.Struct {

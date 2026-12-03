@@ -12,13 +12,14 @@ BIN_DIR := bin
 BIN_PATH := $(BIN_DIR)/$(BIN_NAME)
 
 HAS_GODOC := $(shell command -v godoc;)
-HAS_GOLANGCI := $(shell command -v golangci-lint;)
 HAS_GORELEASER := $(shell command -v goreleaser;)
 
-GOLANGCI_VERSION := v2.9.0
 GORELEASER_VERSION := v2.4.8
+COVERAGE_PROFILE ?= coverage.out
 
 default: ci
+
+.NOTPARALLEL:
 
 ###
 # Entries.
@@ -34,7 +35,9 @@ ci: lint test coverage
 ci-integration: lint test-integration coverage
 
 coverage:
-	@go tool cover -func=coverage.out && echo "Coverage OK"
+	@report=$$(go tool cover -func="$(COVERAGE_PROFILE)") && \
+	printf '%s\n' "$$report" && \
+	printf '%s\n' "$$report" | awk '$$1 == "total:" && $$3 + 0 >= 90 { passed = 1 } END { if (!passed) { print "Statement coverage must reach 90%"; exit 1 } }'
 
 doc:
 ifndef HAS_GODOC
@@ -45,11 +48,8 @@ endif
 	@godoc -http :6060
 
 lint:
-ifndef HAS_GOLANGCI
-	@echo "Could not find golangci-list, installing it"
-	@go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION)
-endif
-	@golangci-lint run -v -c .golangci.yml && echo "Lint OK"
+	@golangci-lint config verify -c .golangci.yml
+	@golangci-lint run --timeout 10m -v -c .golangci.yml && echo "Lint OK"
 
 release-local:
 ifndef HAS_GORELEASER
@@ -60,19 +60,10 @@ endif
 
 test:
 	@VENDOR_ENVIRONMENT="testing" go test -timeout 180s -short -v -race -cover \
-	-coverprofile=coverage.out ./... && echo "Test OK"
+	-coverprofile="$(COVERAGE_PROFILE)" ./... && echo "Test OK"
 
 test-integration:
 	@VENDOR_ENVIRONMENT="testing-integration" go test -timeout 120s -v -race \
-	-cover -coverprofile=coverage.out ./... && echo "Integration test OK"
+	-cover -coverprofile="$(COVERAGE_PROFILE)" ./... && echo "Integration test OK"
 
-.PHONY: build
-	ci \
-	ci-integration \
-	coverage \
-	dev \
-	doc \
-	lint \
-	release-local \
-	test \
-	test-integration
+.PHONY: default build build-debug ci ci-integration coverage doc lint release-local test test-integration

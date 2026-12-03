@@ -39,18 +39,19 @@ Module: `github.com/thalesfsp/configurer`. Entry point: `main.go` → `cmd.Execu
 - Section banners `//////` between Vars/Methods/Factory.
 
 ## Build / test / lint / release  (Makefile)
-- `make test` → `VENDOR_ENVIRONMENT=testing go test -timeout 30s -short -v -race -cover ...`
-- `make ci` → `lint test coverage`. `make ci-integration` runs integration tests.
-- Go pinned to **1.25.0** (`.tool-versions`); `go.mod` `go 1.25.0`, `toolchain go1.25.0`.
-  Both workflows use `go-version: "1.25"`. All deps at latest (`go get -u ./...`).
+- `make test` runs the short race suite with a 180-second timeout per package.
+- `mise exec -- make ci` verifies the lint config, runs lint and tests, and checks 90% statement coverage. `make ci-integration` runs the integration test target.
+- Minimum Go is **1.26.11** (`go.mod`). Development and validation use **1.27.4**,
+  pinned in `.tool-versions` and `mise.toml`. Both workflows install tools from `mise.toml`.
+  Run tools through `mise exec --`; compatible dependency updates use `go get -u -t ./...`.
 - **Release flow:** merge PR → push a tag `vX.Y.Z` to `main` → `.github/workflows/release_build.yml`
   runs GoReleaser (+cosign) and the bot publishes the GitHub release. `resources/install.sh`
   downloads released binaries. Latest tag: **v1.3.33** (next would be v1.3.34). Nothing is
   installable until merged + tagged.
 
 ### golangci-lint (v2, aligned)
-- `.golangci.yml` is **v2 format**. `Makefile` pins `v2.5.0` (install path `.../v2/cmd/...`);
-  `go.yml` runs `golangci-lint-action@v6.5.0` with `version: v2.5.0`. Local `make ci` == CI.
+- `.golangci.yml` is **v2 format**. `mise.toml` pins golangci-lint 2.15.0.
+  The Makefile verifies the config and runs the same linter locally and in CI.
 - v2 `default: all` enables opinionated linters the repo never adopted; DISABLED in
   `.golangci.yml`: `godoclint`, `wsl_v5`, `usetesting`, `noinlineerr`,
   `embeddedstructfieldcheck`, `funcorder`. Re-enable + clean up only as a dedicated PR.
