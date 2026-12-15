@@ -11,7 +11,7 @@ import (
 	"github.com/googleapis/gax-go/v2"
 	"github.com/thalesfsp/configurer/option"
 	"github.com/thalesfsp/configurer/provider"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/validation"
 	googleoption "google.golang.org/api/option"
 	"google.golang.org/grpc/codes"

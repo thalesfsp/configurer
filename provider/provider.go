@@ -8,7 +8,7 @@ import (
 	"github.com/thalesfsp/configurer/internal/logging"
 	"github.com/thalesfsp/configurer/option"
 	"github.com/thalesfsp/configurer/util"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/validation"
 )
 

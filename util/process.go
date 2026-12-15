@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/araddon/dateparse"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 )
 
 // Func is the callback function type.

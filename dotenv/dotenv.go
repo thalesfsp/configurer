@@ -7,7 +7,7 @@ import (
 
 	"github.com/thalesfsp/configurer/option"
 	"github.com/thalesfsp/configurer/provider"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/godotenv"
 	"github.com/thalesfsp/validation"
 )

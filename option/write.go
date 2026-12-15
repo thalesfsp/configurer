@@ -2,7 +2,7 @@
 package option
 
 import (
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 )
 
 // Write definition.

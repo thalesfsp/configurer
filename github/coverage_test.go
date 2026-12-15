@@ -18,7 +18,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/thalesfsp/configurer/option"
 	"github.com/thalesfsp/configurer/provider"
-	"github.com/thalesfsp/httpclient/v2"
+	"github.com/thalesfsp/httpclient/v3"
 	"golang.org/x/crypto/nacl/box"
 )
 

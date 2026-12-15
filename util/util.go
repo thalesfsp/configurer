@@ -14,7 +14,7 @@ import (
 	"github.com/thalesfsp/configurer/parsers/jsonp"
 	"github.com/thalesfsp/configurer/parsers/toml"
 	"github.com/thalesfsp/configurer/parsers/yaml"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/validation"
 )
 

@@ -24,7 +24,7 @@ import (
 	"github.com/thalesfsp/configurer/dotenv"
 	"github.com/thalesfsp/configurer/provider"
 	"github.com/thalesfsp/configurer/util"
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/mole/core"
 	"github.com/thalesfsp/sypl/es/v2"
 	"github.com/thalesfsp/sypl/v2"

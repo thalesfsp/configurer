@@ -95,7 +95,7 @@ func TestRunCommandSignalHelper(t *testing.T) {
 		if mode == "ignore" {
 			signal.Ignore(os.Interrupt, syscall.SIGTERM)
 			fmt.Println(signalHelperReady)
-			select {}
+			time.Sleep(time.Hour)
 		}
 
 		signals := make(chan os.Signal, 1)

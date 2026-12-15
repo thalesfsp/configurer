@@ -12,8 +12,8 @@ import (
 	"github.com/thalesfsp/concurrentloop"
 	"github.com/thalesfsp/configurer/option"
 	"github.com/thalesfsp/configurer/provider"
-	"github.com/thalesfsp/customerror"
-	"github.com/thalesfsp/httpclient/v2"
+	"github.com/thalesfsp/customerror/v2"
+	"github.com/thalesfsp/httpclient/v3"
 	"github.com/thalesfsp/validation"
 	"golang.org/x/crypto/nacl/box"
 )

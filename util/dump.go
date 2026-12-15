@@ -6,7 +6,7 @@ import (
 	"os"
 	"reflect"
 
-	"github.com/thalesfsp/customerror"
+	"github.com/thalesfsp/customerror/v2"
 	"github.com/thalesfsp/validation"
 	"gopkg.in/yaml.v2"
 )
